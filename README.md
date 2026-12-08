@@ -1,5 +1,10 @@
 # sEEGmap
 
+> **sEEGmap is now iEEGmap, part of iEEGsuite: https://ieegsuite.github.io/ieegmap/**
+> https://seegmap.github.io/ forwards there. The original sEEGmap stays at
+> https://seegmap.github.io/legacy/, with any sessions saved in your browser. To carry a session over,
+> open it in the original, export it as a `.seegmap` file and import that file in iEEGmap.
+
 Interactive 2D stereoelectroencephalography (sEEG) planning tool for epilepsy surgery
 planning. Entirely browser-based: no backend, no authentication, no cloud dependency.
 

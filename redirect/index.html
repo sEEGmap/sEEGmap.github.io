@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>sEEGmap is now iEEGmap</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="canonical" href="https://ieegsuite.github.io/ieegmap/" />
+    <script>
+      // Old bookmarks such as #/planner keep opening the original app.
+      if (location.hash.indexOf("#/") === 0) location.replace("./legacy/" + location.hash);
+    </script>
+    <meta http-equiv="refresh" content="5; url=https://ieegsuite.github.io/ieegmap/" />
+    <style>
+      body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+             font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color: #182430; background: #f4f7f8; }
+      main { max-width: 34rem; margin: 1.5rem; padding: 2rem 2.25rem; background: #fff; border-radius: 12px;
+             box-shadow: 0 2px 12px rgba(24, 36, 48, 0.08); }
+      h1 { margin: 0 0 0.75rem; font-size: 1.5rem; color: #2f6f6b; }
+      p { line-height: 1.5; margin: 0.6rem 0; }
+      .go { display: inline-block; margin: 0.6rem 0 0.4rem; padding: 0.6rem 1.1rem; border-radius: 8px;
+            background: #2f6f6b; color: #fff; font-weight: 600; text-decoration: none; }
+      .muted { color: #647480; font-size: 0.92rem; }
+      a { color: #2f6f6b; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>sEEGmap is now iEEGmap</h1>
+      <p>sEEGmap has moved to <strong>iEEGsuite</strong> as iEEGmap. You will be taken there in 5 seconds.</p>
+      <a class="go" href="https://ieegsuite.github.io/ieegmap/">Open iEEGmap</a>
+      <p class="muted">
+        Looking for a plan you saved here? <a href="./legacy/">Open the original sEEGmap</a>,
+        export the plan as a <code>.seegmap</code> file, then import that file in iEEGmap.
+      </p>
+    </main>
+  </body>
+</html>

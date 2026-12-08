@@ -1,9 +1,12 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// Base path is set for GitHub Pages project root deployment (sEEGplan.github.io).
-// If deploying under a sub-path repo instead, change base to '/<repo-name>/'.
+// sEEGmap has moved to iEEGmap (https://ieegsuite.github.io/ieegmap/).
+// The original app is built into dist/legacy/ and served at /legacy/; the
+// deploy workflow puts redirect/index.html at the site root.
+// base './' keeps all asset paths relative, so the app runs from any folder.
 export default defineConfig({
   plugins: [react()],
   base: './',
+  build: { outDir: 'dist/legacy' },
 })
