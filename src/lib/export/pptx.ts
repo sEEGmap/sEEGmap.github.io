@@ -25,7 +25,8 @@ const SLIDE_H = 7.5;
 const DIAGRAM_TOP = 1.3;
 const DIAGRAM_MAX_W = 12.3;
 const DIAGRAM_MAX_H = 6.0;
-const DOT_R = 0.055; // inches
+const DOT_R = 0.033; // inches
+const LABEL_GAP = 0.02; // inches between a marker's edge and its name label
 const X_R = 0.075; // Change this value to adjust the PowerPoint X-marker size (in inches).
 
 type SlideRect = { x: number; y: number; w: number; h: number };
@@ -79,8 +80,8 @@ export async function exportWorkspacePptx({
   filename,
 }: PptxOptions) {
   const pptx = new PptxGenJS();
-  pptx.defineLayout({ name: "SEEGMAP_16x9", width: SLIDE_W, height: SLIDE_H });
-  pptx.layout = "SEEGMAP_16x9";
+  pptx.defineLayout({ name: "IEEGMAP_16x9", width: SLIDE_W, height: SLIDE_H });
+  pptx.layout = "IEEGMAP_16x9";
 
   const base = (import.meta as unknown as { env: { BASE_URL: string } }).env.BASE_URL;
   // Canvas space (REF_W x REF_H) is what marker/label sizes and grid geometry are measured in.
@@ -120,7 +121,7 @@ export async function exportWorkspacePptx({
       w: DOT_R * 2,
       h: DOT_R * 2,
       fill: { color: stripHash(colorHex) },
-      line: { color: "FFFFFF", width: 1 },
+      line: { type: "none" },
     });
   }
 
@@ -239,14 +240,24 @@ export async function exportWorkspacePptx({
     });
   }
 
-  function addNameLabel(slide: PptxGenJS.Slide, pt: { x: number; y: number }, text: string, colorHex: string, below: boolean) {
+  /** Name label just outside a marker of radius `r` (inches): text anchored to the side facing the marker. */
+  function addNameLabel(
+    slide: PptxGenJS.Slide,
+    pt: { x: number; y: number },
+    text: string,
+    colorHex: string,
+    below: boolean,
+    r = 0
+  ) {
     const h = 0.22;
+    const off = r + LABEL_GAP;
     slide.addText(text, {
       x: pt.x - 0.5,
-      y: below ? pt.y + 0.1 : pt.y - 0.1 - h,
+      y: below ? pt.y + off : pt.y - off - h,
       w: 1.0,
       h,
       align: "center",
+      valign: below ? "top" : "bottom",
       fontSize: 8,
       bold: true,
       color: stripHash(colorHex),
@@ -289,8 +300,8 @@ export async function exportWorkspacePptx({
         addDot(slide, entry, e.color);
         if (targetVisible) addTargetX(slide, target, e.color);
         if (showNames) {
-          addNameLabel(slide, entry, e.name, e.color, true);
-          if (targetVisible) addNameLabel(slide, target, e.name, e.color, true);
+          addNameLabel(slide, entry, e.name, e.color, true, DOT_R);
+          if (targetVisible) addNameLabel(slide, target, e.name, e.color, true, X_R);
         }
       } else {
         const ls = toSlide(e.lateralStart);
@@ -299,7 +310,7 @@ export async function exportWorkspacePptx({
         addDot(slide, ls, e.color);
         if (targetVisible) addTargetX(slide, le, e.color);
         if (showNames) {
-          addNameLabel(slide, ls, e.name, e.color, false);
+          addNameLabel(slide, ls, e.name, e.color, false, DOT_R);
         }
       }
     });
